@@ -1,0 +1,25 @@
+################################################################################
+#  Aqui se incluyen todas los archivos con dependencias y librerias a hacer    #
+################################################################################
+
+# Se ponene todas los nombres de las librerias
+N_LIBS = lib$(NOMBRE) lib$(NOMBRE)FULL 
+
+# Librerias que uso 
+MIOS  = obj/canvas.o	obj/dib.o	obj/color.o \
+	obj/geometer.o	obj/StereoCam.o obj/LaserLines.o  \
+	obj/point3d.o	obj/DPPTU.o	obj/ReProjector.o \
+	obj/G410.o	obj/BodyEye.o	obj/LinAlgIntf.o  \
+	obj/Match.o	obj/filters.o	obj/LaserCanvas.o \
+	obj/susan.o	obj/MotionEst.o obj/Svd2.o  \
+	obj/GlGeometer.o obj/GeoFonts.o
+
+
+# Librerias de uso comun
+COMUN = $(MIOS) \
+	obj/TLie.o	obj/vectores.o	obj/MiniRtrackIntf.o \
+	obj/TrackingT.o	obj/FloodFill3D.o obj/MeschachIntf.o
+
+# Librerias del FullRobot
+FULL = $(COMUN) obj/glcanvas.o
+

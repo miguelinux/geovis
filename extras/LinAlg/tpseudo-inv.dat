@@ -1,0 +1,56 @@
+./tpseudo-inv
+
+
+An application of SVD to pseudo-inverting a non-square singular matrix
+Finding a pseudo-inverse for
+Matrix A follows 
+
+Matrix 1:3x1:4  is not engaged
+
+
+     |        1  |        2  |        3  |        4  |
+-------------------------------------------------------------------------------
+   1 |          0            0            1            4  
+   2 |          0            0            1            3  
+   3 |          0            0            0            0  
+Done
+
+condition number Infinity
+
+SVD solver of AX=B detected a linear dependency among X
+  #  singular value	null coefficients
+ 3            0 	(         0          0          1 )
+The psedo-inverse follows 
+
+Matrix 1:4x1:3  is not engaged
+
+
+     |        1  |        2  |        3  |
+-------------------------------------------------------------------------------
+   1 |  1.372e-06   -1.818e-06            0  
+   2 |  5.213e-08   -6.816e-08            0  
+   3 |         -3            4            0  
+   4 |          1           -1            0  
+Done
+
+Checking the Moore-Penrose conditions for the Ainv
+
+Verify that Ainv * A * Ainv is Ainv
+Two (3,2) elements of matrices with values 4 and 4
+differ the most, although the deviation 4.76837e-07 is small
+
+Verify that A * Ainv * A is A
+Two (1,4) elements of matrices with values 4 and 4
+differ the most, although the deviation 1.43051e-06 is small
+
+Verify that Ainv * A is symmetric
+Two (3,4) elements of matrices with values 4.76837e-07 and 0
+differ the most, although the deviation 4.76837e-07 is small
+
+Verify that A * Ainv is symmetric
+Two (1,2) elements of matrices with values -4.76837e-07 and 4.76837e-07
+differ the most, although the deviation 9.53674e-07 is small
+
+All done
+
+Compilation finished at Wed May  2 15:55:43

@@ -1,0 +1,53 @@
+#include <geovis/G410.h>
+#include <geovis/Svd2.h>
+
+// Miguel Bernal
+// Devuelve en versor[] un vector con los posibles versores que hacen 
+// la ecuancion     despues = V * antes * ~V
+// tipoVersor -> el tipo de versor buscado
+// y normaliza = ture -> normalisa el versor a   V * ~V = 1
+// el versor[0] casi siempre es el mejor.
+char getVersor(const clifford &antes, const clifford &despues, clifford *versor,
+		int tipoVersor, bool normaliza ) {
+  Matrix<Tcomp> Ma, dM, M, A;
+  //clifford versor[8], verTmp;
+  clifford verTmp;
+  double escalar=1.0;
+  /* despues = V * antes * ~V;  
+   * V * antes - despues *V = 0 
+   * Ma * VERSOR[i] - dM * VERSOR[i] = 0
+   * (MA - dM) * VERSOR[i] = 0     */
+  dM = getMVMatrix(despues);
+  Ma = getMVMatrix(antes,false);
+  M  = Ma-dM;
+
+  A = M.subMatrix(MASK_ALL_G410, tipoVersor);
+  A = despreciaM(A);
+  
+  unsigned short sv;
+  short mFil = A.getNumOfRows(); 
+  short mCol = A.getNumOfCols();
+  char nVersor=0;
+  Matrix<Tcomp> U(mFil,mCol), D(mCol,1), V(mCol,mCol);
+
+  SVDcmp(A,U,D,V);
+
+  D=despreciaM(D);
+  V=despreciaM(V);
+
+  for(sv=0;sv<mCol;sv++){
+    if ( 0 == D.data[sv][0] ){
+      versor[nVersor].setM( V.subCol( sv ), tipoVersor);
+      if (normaliza) {
+        verTmp = versor[nVersor] * reverseConj( versor[nVersor] );
+	escalar=verTmp.v[0];
+	escalar=sqrt(escalar);
+	//if (escalar != nan )
+	  versor[nVersor]=versor[nVersor] / escalar;
+      }
+      nVersor++;
+    }
+  }
+  return (nVersor);
+}
+

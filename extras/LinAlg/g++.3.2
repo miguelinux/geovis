@@ -1,0 +1,11 @@
+#!/bin/sh
+#	GNU C++ compilation
+# Note, ${foo:+bar} is just a weird way of commenting out bar
+g++32 -c -O -pipe -W -Wall -Wpointer-arith -Woverloaded-virtual \
+-Wstrict-prototypes -Wmissing-prototypes \
+${foo:+'-Wold-style-cast'}  -Wwrite-strings \
+${foo:+'-Winline -Wredundant-decls'} -fno-rtti -fno-exceptions \
+-fforce-mem ${foo:+'-funsigned-char -fshort-enums'} \
+-fforce-addr -felide-constructors ${foo:+'-fno-implicit-templates'} \
+-fomit-frame-pointer ${foo:+'-freg-struct-return'} \
+-I. $*
